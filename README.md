@@ -1,4 +1,11 @@
 # space-globe
+
+## Rendering assets and camera behavior
+
+[script.js](script.js) loads the background, nucleus and star textures from remote image URLs; the image files in this repository are not the texture inputs for this scene. If the geometry appears but looks incomplete, check the image requests separately from the Three.js script requests.
+
+OrbitControls auto-rotates the view, bounds the camera distance and disables panning. The star layer is point geometry; the globe is a separately textured mesh.
+
 A model globe of the celestial sphere is called a celestial globe.
 
 ##Deploying:
