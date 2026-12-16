@@ -15,3 +15,6 @@ A globe shows details of its subject. A terrestrial globe shows landmasses and w
 
 The word globe comes from the Latin word globus, meaning "sphere". Globes have a long history. The first known mention of a globe is from Strabo, describing the Globe of Crates from about 150 BC. The oldest surviving terrestrial globe is the Erdapfel, made by Martin Behaim in 1492. The oldest surviving celestial globe sits atop the Farnese Atlas, carved in the 2nd century Roman Empire.
 
+## Why orbiting and zooming are not the animation’s only costs
+
+[`script.js`](script.js) runs a continuous `requestAnimationFrame` loop and updates vertices in both the star layer and the nucleus. On a high-DPI browser the renderer also uses `window.devicePixelRatio`. For performance profiling, compare vertex-update costs with GPU render costs; disabling auto-rotation alone does not stop either update loop.
