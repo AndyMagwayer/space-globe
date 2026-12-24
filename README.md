@@ -15,3 +15,7 @@ A globe shows details of its subject. A terrestrial globe shows landmasses and w
 
 The word globe comes from the Latin word globus, meaning "sphere". Globes have a long history. The first known mention of a globe is from Strabo, describing the Globe of Crates from about 150 BC. The oldest surviving terrestrial globe is the Erdapfel, made by Martin Behaim in 1492. The oldest surviving celestial globe sits atop the Farnese Atlas, carved in the 2nd century Roman Empire.
 
+
+## Star reset uses two coordinates
+
+The moving-star loop in [script.js](script.js) resets a particle when its x and z coordinates are within ±5 of the center, without checking y. For a spherical center-trigger adaptation, compare the full distance to the origin instead of assuming all three coordinates are constrained. Test particles arriving along the vertical axis as well as the equator; the current behavior may intentionally use a wider vertical reset zone.
