@@ -15,3 +15,8 @@ A globe shows details of its subject. A terrestrial globe shows landmasses and w
 
 The word globe comes from the Latin word globus, meaning "sphere". Globes have a long history. The first known mention of a globe is from Strabo, describing the Globe of Crates from about 150 BC. The oldest surviving terrestrial globe is the Erdapfel, made by Martin Behaim in 1492. The oldest surviving celestial globe sits atop the Farnese Atlas, carved in the 2nd century Roman Empire.
 
+
+
+## Separate frame-based drift from time-based deformation
+
+The `animate()` loop in [script.js](script.js) increments the nucleus and background rotations by 0.002 each rendered frame; the nucleus noise deformation also uses `Date.now()`. If smooth motion appears faster on one display than another, compare frame-rate-dependent rotation with the time-based noise calculation. An elapsed-time rotation step would make the drift independent of the display refresh rate.
