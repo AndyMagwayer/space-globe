@@ -15,3 +15,6 @@ A globe shows details of its subject. A terrestrial globe shows landmasses and w
 
 The word globe comes from the Latin word globus, meaning "sphere". Globes have a long history. The first known mention of a globe is from Strabo, describing the Globe of Crates from about 150 BC. The oldest surviving terrestrial globe is the Erdapfel, made by Martin Behaim in 1492. The oldest surviving celestial globe sits atop the Farnese Atlas, carved in the 2nd century Roman Empire.
 
+## Separate background dimming from WebGL rendering
+
+The body in [main.css](main.css) declares `background-filter: brightness(50%)`, which is not a recognized CSS property. The WebGL renderer is created with `alpha: true` in [script.js](script.js). If the page wallpaper needs darkening, use a background gradient or separate visual layer behind the transparent canvas rather than filtering the entire scene and unintentionally dimming the foreground globe.
