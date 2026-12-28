@@ -15,3 +15,6 @@ A globe shows details of its subject. A terrestrial globe shows landmasses and w
 
 The word globe comes from the Latin word globus, meaning "sphere". Globes have a long history. The first known mention of a globe is from Strabo, describing the Globe of Crates from about 150 BC. The oldest surviving terrestrial globe is the Erdapfel, made by Martin Behaim in 1492. The oldest surviving celestial globe sits atop the Farnese Atlas, carved in the 2nd century Roman Empire.
 
+## Keep lighting roles distinct
+
+[script.js](script.js) assigns `MeshPhongMaterial` to the nucleus, but the surrounding textured sphere uses `MeshBasicMaterial` with `THREE.BackSide`. Adjusting ambient or directional light changes the lit nucleus rather than directly dimming the background sphere. Check each material separately when changing the visual balance.
