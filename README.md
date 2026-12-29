@@ -15,3 +15,6 @@ A globe shows details of its subject. A terrestrial globe shows landmasses and w
 
 The word globe comes from the Latin word globus, meaning "sphere". Globes have a long history. The first known mention of a globe is from Strabo, describing the Globe of Crates from about 150 BC. The oldest surviving terrestrial globe is the Erdapfel, made by Martin Behaim in 1492. The oldest surviving celestial globe sits atop the Farnese Atlas, carved in the 2nd century Roman Empire.
 
+## Separate star depth writes from blend mode
+
+The moving-star `PointsMaterial` in [script.js](script.js) explicitly disables `depthWrite` while using additive blending, transparency and 0.8 opacity. The fixed-star material also uses additive blending but does not explicitly disable depth writes. If bright points disappear when overlapping after restyling, compare the depth settings of the two point layers independently of their textures.
