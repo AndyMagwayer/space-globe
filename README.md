@@ -15,3 +15,6 @@ A globe shows details of its subject. A terrestrial globe shows landmasses and w
 
 The word globe comes from the Latin word globus, meaning "sphere". Globes have a long history. The first known mention of a globe is from Strabo, describing the Globe of Crates from about 150 BC. The oldest surviving terrestrial globe is the Erdapfel, made by Martin Behaim in 1492. The oldest surviving celestial globe sits atop the Farnese Atlas, carved in the 2nd century Roman Empire.
 
+## Reproducible star-layout screenshots
+
+[script.js](script.js) samples each star's spherical position using `Math.random()` in `randomPointSphere()` and chooses speed and radius values separately using `THREE.MathUtils.randInt()`. An unmodified reload therefore produces a new star arrangement. If comparing renderer changes with visual regression screenshots, control these random inputs in the test fixture; compare the same generated arrangement rather than treating normal star-placement differences as rendering regressions.
